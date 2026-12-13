@@ -23,7 +23,7 @@ namespace WarpartyKoreanLauncher
     /// </summary>
     internal sealed class PatchInstaller
     {
-        public const string PatchVersion = "1.0.0";
+        public const string PatchVersion = "1.0.1";
         public const string StateDirName = "KoreanPatch";
         public const string PluginRel = @"BepInEx\plugins\WarpartyKorean\WarpartyKoreanPatch.dll";
         public const string OverrideRel = @"BepInEx\plugins\WarpartyKorean\KO_override.xml";

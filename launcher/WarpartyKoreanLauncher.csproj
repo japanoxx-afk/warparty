@@ -11,7 +11,7 @@
     <RootNamespace>WarpartyKoreanLauncher</RootNamespace>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>Warparty 한글패치 런처</Product>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

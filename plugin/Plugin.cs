@@ -26,7 +26,7 @@ namespace WarpartyKorean
     {
         public const string Guid = "kr.warparty.koreanpatch";
         public const string Name = "Warparty Korean Patch";
-        public const string Version = "1.0.0";
+        public const string Version = "1.0.1";
 
         private const string OverrideFileName = "KO_override.xml";
 
@@ -75,6 +75,18 @@ namespace WarpartyKorean
                 if (settingsLoad != null)
                     harmony.Patch(settingsLoad, postfix: new HarmonyMethod(typeof(Plugin), nameof(SettingsLoadPostfix)));
 
+                // Harmony 가 패치를 거는 순간 Language 의 정적 생성자가 먼저 실행되어
+                // (KO 가 빠진) 사용 가능 언어 목록이 이미 만들어져 있을 수 있다. 패치 후 목록을 다시 만든다.
+                MethodInfo loadAvailable = AccessTools.Method(languageType, "LoadAvailableLanguages");
+                if (loadAvailable != null) loadAvailable.Invoke(null, null);
+                MethodInfo getLanguages = AccessTools.Method(languageType, "GetLanguages");
+                string langs = "?";
+                if (getLanguages != null)
+                {
+                    object[] arr = ToObjects((Array)getLanguages.Invoke(null, null));
+                    langs = string.Join(", ", Array.ConvertAll(arr, o => o.ToString()));
+                }
+                Log.LogInfo("사용 가능 언어: " + langs);
                 Log.LogInfo("한국어 패치 적용 완료 (보정 항목 " + CountOverrides() + "개)");
             }
             catch (Exception e)
@@ -143,8 +155,15 @@ namespace WarpartyKorean
                 var settings = new XmlReaderSettings { IgnoreComments = true, IgnoreWhitespace = true };
                 using (XmlReader reader = XmlReader.Create(path, settings))
                 {
-                    while (reader.ReadToFollowing("entry"))
+                    reader.MoveToContent();
+                    while (!reader.EOF)
                     {
+                        // ReadElementContentAsString 이 다음 노드로 이동하므로 ReadToFollowing 을 쓰면 항목을 하나씩 건너뛴다.
+                        if (reader.NodeType != XmlNodeType.Element || reader.Name != "entry")
+                        {
+                            reader.Read();
+                            continue;
+                        }
                         string key = reader.GetAttribute("name");
                         string sheet = reader.GetAttribute("sheet");
                         if (string.IsNullOrEmpty(sheet)) sheet = "Sheet1";
@@ -164,6 +183,13 @@ namespace WarpartyKorean
             {
                 Log.LogError(OverrideFileName + " 읽기 실패: " + e.Message);
             }
+        }
+
+        private static object[] ToObjects(Array a)
+        {
+            var r = new object[a.Length];
+            for (int i = 0; i < a.Length; i++) r[i] = a.GetValue(i);
+            return r;
         }
 
         private static int CountOverrides()
