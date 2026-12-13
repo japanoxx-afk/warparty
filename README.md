@@ -14,7 +14,7 @@ Steam 판 **Warparty** 를 한국어로 플레이하게 해 주는 비공식 패
 
 ## 사용법
 
-1. [Releases](../../releases) 에서 `WarpartyKoreanLauncher.exe` 를 받습니다.
+1. 빌드된 `WarpartyKoreanLauncher.exe` 를 받거나 아래 [빌드](#빌드) 방법으로 직접 만듭니다.
 2. 실행하면 Steam 라이브러리에서 Warparty 설치 폴더를 자동으로 찾습니다.
    (못 찾으면 **찾아보기…** 로 `warparty.exe` 를 선택)
 3. **한글패치 설치** → **게임 실행**.
