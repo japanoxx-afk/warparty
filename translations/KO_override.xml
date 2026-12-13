@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Warparty 한국어 보정 번역 파일
+  게임에 들어 있는 공식 한국어(KO_Sheet1 / KO_Sheet2) 위에 덮어쓰는 항목만 적습니다.
+  - name  : 게임의 텍스트 키 (EN_Sheet1 과 동일한 키)
+  - sheet : Sheet1 또는 Sheet2 (생략하면 Sheet1)
+  - 줄바꿈은 \n 으로 적습니다. XML 이므로 & < > 는 &amp; &lt; &gt; 로 적어야 합니다.
+  이 파일은 설치 후 게임폴더\BepInEx\plugins\WarpartyKorean\KO_override.xml 에 있으며,
+  직접 수정하고 게임을 다시 켜면 바로 반영됩니다.
+-->
+<entries>
+  <!-- 세이지 캠페인 1장: 공식 한국어 데이터에 일본어 원문이 그대로 남아 있던 대사 -->
+  <entry name="CAMPAIGN_SAGE_M0_D00_0_00">인간들은 이 세상에 해를 끼칠 만큼 끼쳤다. 이제 자연이 반격할 때다.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D00_0_01">야생 공룡을 내 편으로 만들려면 곤의 힘이 필요하다. 근처 제단에 그 에너지가 가득하군.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D01_0_00">이 힘이 있으면 공룡들이 힘을 합쳐 근처의 헌터들에게 반격할 것이다!</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D01_0_01">놈들의 야영지를 파괴하려면 쓸 만한 병력이 필요하다. 마주치는 야생 공룡은 모두 데려가야겠군.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D02_0_00">공룡만으로는 이 전쟁에서 이길 수 없다. 자연의 정령들에게도 도움을 받아야 해.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D02_0_01">생명의 나무는 여기서 멀지 않다. 그곳에 사는 상냥한 위스프들이라면 분명 우리를 도와줄 것이다.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D03_0_01">생명의 나무의 위스프들이여, 인간이 세상을 파괴하는 것을 막으려면 너희의 도움이 필요하다!</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D03_0_02">생명의 곤으로 만든 지팡이를 쥐고 있구나. 인간들이 지금처럼 살아간다면 세상이 어떻게 될지 너도 보았겠지.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D03_0_03">위스프들아, 들어 봐! 지금부터 우리는 세이지를 돕는 거야!</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D03_0_04">우리는 한 생명체를 다른 것으로 바꿀 수 있어. 보통은 건물로 변하지.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D03_0_05">공룡을 생명의 나무로 데려오면 위스프로 바꿔 줄게. 그러면 기지도 지을 수 있을 거야!</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D04_0_00">헌터들과 그 우두머리는 동쪽에 야영지를 차렸다. 우리 대의의 첫 번째 표적은 바로 놈들이다.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D04_0_01">놈들은 생명의 나무에 닿기 위해 우리가 파괴한 야영지로 사냥대를 보낼 것이다.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D04_0_02">이 야영지로 가는 길에는 공룡들이 가득하다. 너무 많이 죽기 전에 들어가서 구해 내야 해.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D04_0_03">병력이 충분히 모이면 놈들의 야영지를 무너뜨리고 우두머리를 처치할 수 있다.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D05_0_00">헌터들과 그 우두머리가 죽었다! 하지만 이건 시작에 불과하다.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D05_0_01">지금부터 이 무리는 "비타라"라 불릴 것이다. 곤의 언어로 "생명의 복수"라는 뜻이지.</entry>
+  <entry name="CAMPAIGN_SAGE_M0_D05_0_02">북쪽으로 가서 곤 신전을 찾아내고, 인간의 창조를 되돌리겠다!</entry>
+
+  <!-- 번역이 비어 있거나 영어로 남아 있던 UI 항목 -->
+  <entry name="FULL_VERSION_ONLY">정식 버전에서만 이용할 수 있습니다</entry>
+  <entry name="COMING_SOON">출시 예정</entry>
+  <entry name="PING">핑</entry>
+  <entry name="OFF">끄기</entry>
+  <entry name="WIKI">위키</entry>
+  <entry name="WINS">승리</entry>
+  <entry name="LOSSES">패배</entry>
+
+  <!-- 용어 통일: 대사에서는 모두 "비타라"로 쓰는데 세력 이름만 "비사라"로 되어 있음 -->
+  <entry name="FACTION_SAGE_NAME">비타라</entry>
+</entries>

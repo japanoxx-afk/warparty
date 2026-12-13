@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Warparty 한글패치 런처 (Windows, .NET Framework 4.8 - 윈도우 10/11 기본 포함)
+    patch.zip(BepInEx + 한국어 플러그인 + 보정 번역)을 실행 파일 안에 내장한다.
+    patch.zip 은 tools/build.sh 가 만든다.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>WarpartyKoreanLauncher</AssemblyName>
+    <RootNamespace>WarpartyKoreanLauncher</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>1.0.0</Version>
+    <Product>Warparty 한글패치 런처</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <PatchZip Condition="'$(PatchZip)' == ''">$(MSBuildThisFileDirectory)../build/patch.zip</PatchZip>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(PatchZip)" LogicalName="patch.zip" />
+  </ItemGroup>
+</Project>
